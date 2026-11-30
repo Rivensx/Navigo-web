@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { SessionProvider } from "next-auth/react";
 
 export type Lang = "id" | "en";
 
@@ -51,19 +52,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AppContext.Provider
-      value={{
-        darkMode,
-        toggleTheme,
-        lang,
-        setLang,
-        drawerOpen,
-        setDrawerOpen,
-        year,
-      }}
-    >
-      {children}
-    </AppContext.Provider>
+    <SessionProvider>
+      <AppContext.Provider
+        value={{
+          darkMode,
+          toggleTheme,
+          lang,
+          setLang,
+          drawerOpen,
+          setDrawerOpen,
+          year,
+        }}
+      >
+        {children}
+      </AppContext.Provider>
+    </SessionProvider>
   );
 }
 
