@@ -2,9 +2,12 @@
 
 import { useEffect, useRef } from "react";
 
+type AdVariant = "vertical" | "horizontal" | "square";
+
 interface AdSlotProps {
   slotId?: string;
   clientId?: string;
+  variant?: AdVariant;
   label?: string;
   className?: string;
 }
@@ -15,9 +18,17 @@ declare global {
   }
 }
 
+const VARIANT_HEIGHT: Record<AdVariant, string> = {
+  vertical: "min-h-[420px]",
+  horizontal: "min-h-[90px]",
+  square: "min-h-[220px]",
+};
+
 export function AdSlot({
   slotId,
-  clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT,
+  clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ||
+    "ca-pub-9513540267240989",
+  variant = "square",
   label = "IKLAN",
   className = "",
 }: AdSlotProps) {
@@ -34,6 +45,8 @@ export function AdSlot({
     }
   }, [hasAdSense]);
 
+  if (!hasAdSense) return null;
+
   return (
     <aside
       aria-label="Advertisement"
@@ -48,29 +61,17 @@ export function AdSlot({
         </span>
       </div>
 
-      {hasAdSense ? (
-        <div className="flex-1 flex items-center justify-center overflow-hidden min-h-[220px]">
-          <ins
-            className="adsbygoogle block w-full"
-            data-ad-client={clientId}
-            data-ad-slot={slotId}
-            data-ad-format="auto"
-            data-full-width-responsive="true"
-          />
-        </div>
-      ) : (
-        <div className="flex-1 rounded-lg border border-dashed border-slate-300 dark:border-slate-800 bg-slate-50/70 dark:bg-[#090C14] p-4 flex flex-col items-center justify-center text-center min-h-[220px]">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#5B7CFA] mb-1.5">
-            AdSense Slot Ready
-          </span>
-          <span className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">
-            Menunggu ID Client &amp; Slot
-          </span>
-          <span className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            Isi NEXT_PUBLIC_ADSENSE_CLIENT dan slot ID di environment variable.
-          </span>
-        </div>
-      )}
+      <div
+        className={`flex-1 flex items-center justify-center overflow-hidden ${VARIANT_HEIGHT[variant]}`}
+      >
+        <ins
+          className="adsbygoogle block w-full"
+          data-ad-client={clientId}
+          data-ad-slot={slotId}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        />
+      </div>
     </aside>
   );
 }

@@ -50,7 +50,8 @@ const themeInitScript = `
   !function(){try{"light"===localStorage.getItem("theme")?document.documentElement.classList.remove("dark"):document.documentElement.classList.add("dark")}catch(t){}}()
 `;
 
-const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+const adsenseClient =
+  process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-9513540267240989";
 
 export default function RootLayout({
   children,
@@ -58,16 +59,13 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${inter.variable} dark`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        {adsenseClient && (
-          <Script
-            id="adsense-script"
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
-        )}
+        <Script
+          id="adsense-script"
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
       </head>
       <body className="font-sans antialiased">
         <AppProvider>
