@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { AppProvider } from "./context/AppContext";
 import { AppShell } from "./components/AppShell";
@@ -22,7 +21,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://navigo.dpdns.org"),
+  metadataBase: new URL("https://dpdns.org"),
   title: {
     default: "Navigo - Bot WhatsApp Multifungsi dengan Fitur Premium",
     template: "%s | Navigo",
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
     "Bot WhatsApp multifungsi dengan fitur lengkap: unduhan media sosial, pembuat stiker, manajemen grup, dan berbagai permainan interaktif.",
   openGraph: {
     type: "website",
-    url: "https://navigo.dpdns.org",
+    url: "https://dpdns.org",
     siteName: "Navigo",
     title: "Navigo - Bot WhatsApp Multifungsi dengan Fitur Premium",
     description:
@@ -59,12 +58,10 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${inter.variable} dark`} suppressHydrationWarning>
       <head>
-        <Script
-          id="adsense-script"
+        <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
           crossOrigin="anonymous"
-          strategy="afterInteractive"
         />
       </head>
       <body className="font-sans antialiased">
